@@ -18,12 +18,12 @@ pdfmetrics.registerFont(TTFont('Arial', 'C:/Windows/Fonts/arial.ttf'))
 pdfmetrics.registerFont(TTFont('ArialBold', 'C:/Windows/Fonts/arialbd.ttf'))
 pdfmetrics.registerFontFamily('Arial', normal='Arial', bold='ArialBold', italic='Arial', boldItalic='ArialBold')
 W, H = 595.28, 841.89
-MARGIN, WIDTH, DATE_WIDTH = 42, W - 84, 85
-body = ParagraphStyle('body', fontName='Arial', fontSize=10, leading=13, textColor=HexColor('#222222'), spaceAfter=2)
+MARGIN, WIDTH, DATE_WIDTH = 36, W - 72, 75
+body = ParagraphStyle('body', fontName='Arial', fontSize=9.6, leading=12.4, textColor=HexColor('#222222'), spaceAfter=2)
 small = ParagraphStyle('small', parent=body, fontSize=8.8, leading=11.5, textColor=HexColor('#707070'))
-company = ParagraphStyle('company', parent=body, fontName='ArialBold', fontSize=11.3, leading=14.4, spaceAfter=2)
-role = ParagraphStyle('role', parent=body, fontSize=10.2, leading=13.2, spaceAfter=3)
-section_style = ParagraphStyle('section', parent=body, fontSize=11.5, leading=14, textColor=HexColor('#777777'), spaceBefore=10, spaceAfter=3, keepWithNext=True)
+company = ParagraphStyle('company', parent=body, fontName='ArialBold', fontSize=10.7, leading=13.5, spaceAfter=2)
+role = ParagraphStyle('role', parent=body, fontSize=9.6, leading=12.4, spaceAfter=3)
+section_style = ParagraphStyle('section', parent=body, fontSize=11.5, leading=14, textColor=HexColor('#777777'), spaceBefore=8, spaceAfter=3, keepWithNext=True)
 name_style = ParagraphStyle('name', parent=company, fontSize=26, leading=30, spaceAfter=9)
 position_style = ParagraphStyle('position', parent=company, fontSize=15, leading=19, spaceAfter=5)
 story, html, plain = [], [], []
@@ -54,7 +54,7 @@ def row(left, paragraphs, css_class='record'):
         ('RIGHTPADDING', (0, 0), (0, -1), 9),
         ('RIGHTPADDING', (1, 0), (1, -1), 0),
         ('TOPPADDING', (0, 0), (-1, -1), 0),
-        ('BOTTOMPADDING', (0, 0), (-1, -1), 8),
+        ('BOTTOMPADDING', (0, 0), (-1, -1), 6),
     ]))
     story.append(table)
     html.append(f'<article class="{css_class}"><div class="period">' + html_text(left) + '</div><div class="details">')
@@ -68,7 +68,7 @@ def footer(canvas, doc):
     canvas.saveState()
     canvas.setFont('Arial', 8)
     canvas.setFillColor(HexColor('#8a8a8a'))
-    canvas.drawString(MARGIN, 22, content['name'] + ' · Резюме обновлено 3 октября 2026')
+    canvas.drawString(MARGIN, 22, content['name'] + ' · ' + content.get('updated_label', ''))
     canvas.drawRightString(W - MARGIN, 22, str(doc.page))
     canvas.restoreState()
 
@@ -97,7 +97,7 @@ for text in ['Специализации: ' + content['specializations'], 'Ти�
 
 section('Опыт работы')
 html.append('<section class="experience">')
-durations = {'karton': '4 месяца', 'mts': '1 год 5 месяцев', 'seller': '7 месяцев', 'agency': '9 месяцев', 'prostudio': '4 месяца', 'dproject': '8 месяцев'}
+durations = {'karton': '5 месяцев', 'mts': '1 год 5 месяцев', 'seller': '7 месяцев', 'agency': '9 месяцев', 'prostudio': '4 месяца', 'dproject': '8 месяцев'}
 for item in content['jobs']:
     start, end = item['dates'].split(' - ', 1)
     if not re.search(r'\d{4}', start):
@@ -120,6 +120,14 @@ for item in content['jobs']:
         plain.append(item['context'])
 html.append('</section>')
 
+if content.get('projects'):
+    section('Проекты и портфолио')
+    for item in content['projects']:
+        row('', [Paragraph(escape(item['title']), company), Paragraph(escape(item['text']), body)])
+        html.extend(['<h3>' + escape(item['title']) + '</h3>', '<p>' + escape(item['text']) + '</p>'])
+        finish_row()
+        plain.extend([item['title'], item['text']])
+
 section('Образование')
 education_parts = content['education'].split(' · ', 1)
 right = [Paragraph(escape(education_parts[0]), company), Paragraph(escape(education_parts[1]), body)]
@@ -129,14 +137,16 @@ finish_row()
 plain.append(content['education'])
 
 section('Повышение квалификации, курсы')
+course_paragraphs = []
 for item in content['courses']:
     course_title = link(item['name'], item['url']) if item.get('url') else escape(item['name'])
     period = str(item['year']) if item['year'] else item.get('status', '')
-    right = [Paragraph(course_title, company), Paragraph(escape(item['provider']), body)]
-    row(escape(period), right)
-    html.extend(['<h3>' + html_text(course_title) + '</h3>', '<p>' + escape(item['provider']) + '</p>'])
-    finish_row()
+    course_paragraphs.append(Paragraph('<b>' + course_title + '</b> - ' + escape(item['provider']) + ' - ' + escape(period), body))
     plain.append(item['name'] + ' · ' + item['provider'] + ' · ' + period)
+row('Курсы', course_paragraphs)
+for item in content['courses']:
+    html.append('<p><b>' + escape(item['name']) + '</b> - ' + escape(item['provider']) + ' - ' + escape(str(item['year']) if item['year'] else item.get('status', '')) + '</p>')
+finish_row()
 
 section('Навыки')
 languages = content['languages'].split(' · ')
