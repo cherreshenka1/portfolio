@@ -1012,6 +1012,7 @@ function indexHtml() {
           <aside class="profile-card">
             <h3>Как я работаю</h3>
             <p>Беру задачу, уточняю сценарий пользователя, собираю понятную структуру, делаю адаптив, проверяю состояния и оставляю код так, чтобы его можно было продолжать.</p>
+            <p>На одном веб-проекте оптимизировал загрузку страницы. LCP сократился с 4,5 до 2,8 секунды.</p>
             <div class="skills">
               <span>React</span><span>JavaScript</span><span>HTML/CSS</span><span>REST API</span><span>SQL</span><span>Python</span><span>Figma</span><span>Photoshop</span><span>Blender</span><span>Git</span><span>Jest</span><span>Core Web Vitals</span><span>Webhooks</span><span>WordPress</span><span>SEO</span><span>Веб-аналитика</span><span>Контент и реклама</span>
             </div>
