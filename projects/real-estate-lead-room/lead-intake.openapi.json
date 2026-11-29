@@ -1,0 +1,326 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "Приём заявок для «Адрес / недвижимость»",
+    "version": "1.0.0",
+    "description": "Локальное CRM-демо для синтетических заявок. Решения хранятся в памяти до завершения процесса."
+  },
+  "servers": [
+    { "url": "http://127.0.0.1:8787", "description": "Локальное демо" }
+  ],
+  "paths": {
+    "/lead-events": {
+      "post": {
+        "operationId": "applyLeadEvent",
+        "summary": "Принять заявку или вернуть решение по повтору",
+        "description": "Идентификатор события очищается от пробелов по краям с сохранением регистра. Если решение для этого идентификатора уже сохранено, возвращается первоначальный результат. Решение об отклонении тоже сохраняется, если идентификатор валиден. Исправленную заявку можно подать с новым идентификатором.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/LeadEvent" },
+              "examples": {
+                "buy": {
+                  "summary": "Покупка с суммой в виде строки",
+                  "value": {
+                    "eventId": "buy-01",
+                    "type": " BUY ",
+                    "name": "  Алексей   Пример  ",
+                    "email": "alex@EXAMPLE.COM",
+                    "budgetRub": "8 500 000",
+                    "rooms": 2
+                  }
+                },
+                "viewing": {
+                  "summary": "Запись на показ объекта",
+                  "value": {
+                    "eventId": "viewing-01",
+                    "type": "viewing",
+                    "name": "Марина Пример",
+                    "email": "marina@example.com",
+                    "propertyId": "apartment-42"
+                  }
+                },
+                "rejected": {
+                  "summary": "Покупка с некорректным бюджетом и без числа комнат",
+                  "value": {
+                    "eventId": "buy-02",
+                    "type": "buy",
+                    "name": "Алексей Пример",
+                    "email": "alex@example.com",
+                    "budgetRub": "по договорённости"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Событие с этим eventId уже обработано. Возвращено первоначальное решение с признаком повтора.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["result", "duplicate"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "result": {
+                      "oneOf": [
+                        { "$ref": "#/components/schemas/AcceptedResult" },
+                        { "$ref": "#/components/schemas/RejectedResult" }
+                      ]
+                    },
+                    "duplicate": { "const": true }
+                  }
+                },
+                "example": {
+                  "result": {
+                    "status": "rejected",
+                    "eventId": "buy-02",
+                    "errors": ["budgetRub", "rooms"]
+                  },
+                  "duplicate": true
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Новая заявка принята и направлена в очередь.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["result", "duplicate"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "result": { "$ref": "#/components/schemas/AcceptedResult" },
+                    "duplicate": { "const": false }
+                  }
+                },
+                "example": {
+                  "result": {
+                    "status": "accepted",
+                    "eventId": "buy-01",
+                    "queue": "sales",
+                    "lead": {
+                      "eventId": "buy-01",
+                      "type": "buy",
+                      "name": "Алексей Пример",
+                      "email": "alex@example.com",
+                      "budgetRub": 8500000,
+                      "rooms": 2
+                    }
+                  },
+                  "duplicate": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Тело запроса должно быть JSON-объектом в UTF-8. Пустое тело, ошибочная кодировка, невалидный JSON, массив, скаляр и null отклоняются.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["error"],
+                  "additionalProperties": false,
+                  "properties": { "error": { "const": "invalid_json" } }
+                },
+                "example": { "error": "invalid_json" }
+              }
+            }
+          },
+          "413": {
+            "description": "Тело запроса превышает 16 КиБ (16 384 байта).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["error"],
+                  "additionalProperties": false,
+                  "properties": { "error": { "const": "body_too_large" } }
+                },
+                "example": { "error": "body_too_large" }
+              }
+            }
+          },
+          "415": {
+            "description": "Для запроса требуется Content-Type application/json.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["error"],
+                  "additionalProperties": false,
+                  "properties": { "error": { "const": "unsupported_media_type" } }
+                },
+                "example": { "error": "unsupported_media_type" }
+              }
+            }
+          },
+          "422": {
+            "description": "В полях нового события найдены ошибки. Они перечислены в result.errors.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["result", "duplicate"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "result": { "$ref": "#/components/schemas/RejectedResult" },
+                    "duplicate": { "const": false }
+                  }
+                },
+                "example": {
+                  "result": {
+                    "status": "rejected",
+                    "eventId": "buy-02",
+                    "errors": ["budgetRub", "rooms"]
+                  },
+                  "duplicate": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/leads": {
+      "get": {
+        "operationId": "listAcceptedLeads",
+        "summary": "Получить принятые заявки за текущий запуск",
+        "responses": {
+          "200": {
+            "description": "Принятые заявки в порядке поступления. Повторная доставка не добавляет записей.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["leads"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "leads": {
+                      "type": "array",
+                      "items": { "$ref": "#/components/schemas/Lead" }
+                    }
+                  }
+                },
+                "example": {
+                  "leads": [
+                    {
+                      "eventId": "buy-01",
+                      "type": "buy",
+                      "name": "Алексей Пример",
+                      "email": "alex@example.com",
+                      "budgetRub": 8500000,
+                      "rooms": 2
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "LeadEvent": {
+        "type": "object",
+        "description": "Поля и их значения проверяются при обработке. Для нового события обязательны eventId, type, name и email. Для покупки или аренды также нужны budgetRub и rooms, для показа нужен propertyId. У повтора достаточно действительного eventId.",
+        "properties": {
+          "eventId": {
+            "description": "Строка длиной 1–100 символов после удаления пробелов по краям. Допустимы латинские буквы, цифры, точка, подчёркивание, двоеточие и дефис. Первый символ — буква или цифра."
+          },
+          "type": {
+            "description": "Строка buy, rent или viewing. Пробелы по краям удаляются, регистр приводится к нижнему."
+          },
+          "name": {
+            "description": "Непустая строка. Внешние пробелы удаляются, последовательности пробельных символов заменяются одним пробелом."
+          },
+          "email": {
+            "description": "Строка адреса в формате имя@домен с точкой в домене. Пробелы по краям удаляются, домен приводится к нижнему регистру."
+          },
+          "budgetRub": {
+            "description": "Положительное безопасное целое число или строка с десятичными цифрами. В строке допустимы группы тысяч, разделённые обычным, неразрывным или узким неразрывным пробелом."
+          },
+          "rooms": {
+            "description": "Положительное безопасное целое число или строка в том же формате, что и budgetRub."
+          },
+          "propertyId": {
+            "description": "Строковый идентификатор объекта с теми же ограничениями и нормализацией, что и eventId."
+          }
+        }
+      },
+      "Lead": {
+        "type": "object",
+        "required": ["eventId", "type", "name", "email"],
+        "additionalProperties": false,
+        "properties": {
+          "eventId": { "$ref": "#/components/schemas/Identifier" },
+          "type": { "enum": ["buy", "rent", "viewing"] },
+          "name": { "type": "string", "minLength": 1 },
+          "email": { "type": "string", "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$" },
+          "budgetRub": { "$ref": "#/components/schemas/PositiveInteger" },
+          "rooms": { "$ref": "#/components/schemas/PositiveInteger" },
+          "propertyId": { "$ref": "#/components/schemas/Identifier" }
+        },
+        "if": { "properties": { "type": { "const": "viewing" } } },
+        "then": {
+          "required": ["propertyId"],
+          "properties": { "budgetRub": false, "rooms": false }
+        },
+        "else": {
+          "required": ["budgetRub", "rooms"],
+          "properties": { "propertyId": false }
+        }
+      },
+      "AcceptedResult": {
+        "type": "object",
+        "required": ["status", "eventId", "queue", "lead"],
+        "additionalProperties": false,
+        "properties": {
+          "status": { "const": "accepted" },
+          "eventId": { "$ref": "#/components/schemas/Identifier" },
+          "queue": {
+            "enum": ["sales", "rentals", "viewings"],
+            "description": "По типу заявки: buy → sales, rent → rentals, viewing → viewings."
+          },
+          "lead": { "$ref": "#/components/schemas/Lead" }
+        }
+      },
+      "RejectedResult": {
+        "type": "object",
+        "required": ["status", "eventId", "errors"],
+        "additionalProperties": false,
+        "properties": {
+          "status": { "const": "rejected" },
+          "eventId": {
+            "anyOf": [
+              { "$ref": "#/components/schemas/Identifier" },
+              { "type": "null" }
+            ],
+            "description": "Очищенный идентификатор либо null, если идентификатор отсутствует или не прошёл проверку."
+          },
+          "errors": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": { "enum": ["eventId", "type", "name", "email", "budgetRub", "rooms", "propertyId"] }
+          }
+        }
+      },
+      "Identifier": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,99}$"
+      },
+      "PositiveInteger": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 9007199254740991
+      }
+    }
+  }
+}

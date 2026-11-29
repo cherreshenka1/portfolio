@@ -55,6 +55,7 @@ module.exports = (project, original) => {
         </table>
       </div>
       <p><a href="https://github.com/cherreshenka1/portfolio/tree/main/projects/real-estate-lead-room">Код, автотесты и запуск из терминала</a></p>
+      <p><a href="./lead-intake.openapi.json">Спецификация OpenAPI локального демо</a></p>
       <noscript><p>Включите JavaScript, чтобы выполнить сценарий.</p></noscript>
     </div>
   </div>
