@@ -139,6 +139,11 @@
         font-size: clamp(17px, 2vw, 21px);
         line-height: 1.7;
       }
+      .hero-copy a {
+        color: var(--accent);
+        text-decoration: underline;
+        text-underline-offset: .15em;
+      }
       .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
       .button {
         display: inline-flex;
@@ -306,6 +311,8 @@
       .timeline-item time { color: var(--muted); font-weight: 900; }
       .timeline-item h3 { margin: 0 0 8px; font-size: 23px; letter-spacing: -.04em; }
       .timeline-item p { margin: 0; color: var(--muted); line-height: 1.65; }
+      #first-seller { scroll-margin-top: 100px; }
+      #first-seller p + p { margin-top: 12px; }
       .skills {
         display: flex;
         flex-wrap: wrap;
@@ -379,7 +386,7 @@
           <div>
             <div class="availability">Открыт к frontend-задачам и проектной работе</div>
             <h1>Frontend для рабочих сервисов, кабинетов и автоматизации.</h1>
-            <p class="hero-copy">Я frontend-разработчик с коммерческим опытом. В «Первом Селлере» настроил выгрузку продаж через API и сократил подготовку ежедневного отчёта с 60–90 до 10 минут. В Karton Pay отвечаю за маркетинг и оптимизацию: связываю продукт, аналитику и путь пользователя.</p>
+            <p class="hero-copy">Я frontend-разработчик с коммерческим опытом. В <a href="#first-seller">«Первом Селлере»</a> настроил выгрузку продаж через API и сократил подготовку ежедневного отчёта с 60–90 до 10 минут. В Karton Pay отвечаю за маркетинг и оптимизацию: связываю продукт, аналитику и путь пользователя.</p>
             <div class="hero-actions">
               <a class="button primary" href="#work">Смотреть кейсы</a>
               <a class="button secondary" href="mailto:bychkov.artem.24@gmail.com">Написать на email</a>
@@ -836,9 +843,13 @@
               <time>Мобильные ТелеСистемы (МТС)<br><small>Февраль 2025 — июнь 2026</small></time>
               <div><h3>Веб-разработка и поддержка сайта</h3><p>Разрабатывал и дорабатывал клиентскую часть веб-приложения в существующем проекте. Поддерживал работу сайта, разбирал выявленные ошибки интерфейса и вносил исправления в рамках задач сопровождения.</p></div>
             </article>
-            <article class="timeline-item">
+            <article class="timeline-item" id="first-seller">
               <time>Маркетплейс «Первый Селлер»<br><small>Сентябрь 2025 — март 2026</small></time>
-              <div><h3>Автоматизация и боты</h3><p>Разработал Telegram-бота для уведомлений продавцам о новых заказах и изменениях в карточках товаров. Автоматизировал ежедневные отчёты о продажах в Google Таблицах и Excel. Собирал открытые данные о ценах и ассортименте конкурентов; настроил webhook-интеграции с внутренними системами маркетплейса. Подготовка ежедневного отчёта сократилась с 60–90 до 10 минут — экономия 18–29 часов в месяц.</p></div>
+              <div>
+                <h3>Автоматизация отчётов о продажах</h3>
+                <p>Ежедневный отчёт занимал 60–90 минут. Настроил выгрузку данных о продажах через API в Google Таблицы и Excel. После автоматизации на подготовку отчёта уходило <strong>10 минут</strong>. При 22 рабочих днях это экономило примерно 18–29 часов в месяц.</p>
+                <p>Разработал Telegram-бота, который уведомлял продавцов о новых заказах и изменениях в карточках товаров. Настроил вебхуки с внутренними системами маркетплейса и собирал открытые данные о ценах и ассортименте конкурентов.</p>
+              </div>
             </article>
             <article class="timeline-item">
               <time>Digital Agency St<br><small>Январь — сентябрь 2025</small></time>
