@@ -1,3 +1,8 @@
+---
+title: Lead intake API quickstart
+lang: en
+---
+
 # Lead intake API quickstart
 
 Use this local CRM demo to submit a synthetic viewing request and verify that retries create just one lead. The server keeps event decisions and accepted leads in memory until it stops.
