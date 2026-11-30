@@ -66,6 +66,12 @@
         <button type="button" class="button primary" data-run disabled>Проверить обработку заявок</button>
       </div>
       <p role="status">Сценарий выполняется в браузере.</p>
+      <p>После запуска найдите в журнале три события.</p>
+      <ul>
+        <li><code>demo-viewing-01</code> принята в очередь «Показы».</li>
+        <li><code>demo-invalid-01</code> отклонена. В последнем столбце видны поля для исправления — почта и ID объекта.</li>
+        <li>Вторая доставка <code>demo-buy-01</code> отмечена как «Повтор без новой записи». В реестре остаются три заявки.</li>
+      </ul>
       <div class="state-table" style="overflow-x:auto;margin-top:14px" data-results hidden>
         <table aria-label="Журнал обработки заявок">
           <thead><tr><th scope="col">Событие</th><th scope="col">Результат</th><th scope="col">Очередь или поля с ошибкой</th></tr></thead>
