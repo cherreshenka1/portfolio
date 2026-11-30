@@ -284,6 +284,9 @@
         gap: 16px;
       }
       .project-shelf .case-body h3 { font-size: 22px; }
+      #travelmind { margin-bottom: 16px; scroll-margin-top: 100px; }
+      #travelmind summary { cursor: pointer; color: var(--accent); font-weight: 900; }
+      #travelmind pre { overflow-x: auto; margin: 12px 0 0; padding: 14px; border-radius: 12px; background: #eef4f8; }
       .process {
         display: grid;
         grid-template-columns: 320px 1fr;
@@ -574,6 +577,28 @@
           <div class="section-head">
             <h2>Ещё проекты и прототипы</h2>
           </div>
+          <article id="travelmind" class="case-card" aria-labelledby="travelmind-title">
+            <div class="case-body">
+              <h3 id="travelmind-title">TravelMind — планировщик дня в Казани</h3>
+              <p>Собрал планировщик на Next.js App Router, React и TypeScript. Пользователь выбирает время и интересы, меняет порядок остановок и сохраняет маршрут в браузере.</p>
+              <p>Клиент запрашивает геометрию маршрута через API и отменяет запрос при изменении остановок. Когда геометрия недоступна, планировщик рассчитывает примерное время переходов.</p>
+              <details>
+                <summary>Фрагмент TypeScript</summary>
+                <pre><code>type Interest = "culture" | "walk" | "food";
+
+type Preferences = {
+  date: string;
+  startTime: string;
+  hours: number;
+  interests: Interest[];
+};
+
+const [preferences, setPreferences] = useState&lt;Preferences&gt;(defaults);
+const [routeIds, setRouteIds] = useState&lt;string[]&gt;([]);
+const [stage, setStage] = useState&lt;"setup" | "result"&gt;("setup");</code></pre>
+              </details>
+            </div>
+          </article>
           <div class="project-shelf">
             <article class="case-card">
     <a href="projects/react-store-lab/" class="case-media" aria-label="Открыть кейс Полка / книжный магазин">
