@@ -16,6 +16,7 @@ const briefs = require('./project-briefs');
 const renderDomainDemo = require('./domain-demo');
 const renderCase = require('./case-render');
 const expansion = require('./portfolio-expansion');
+const resume = require('./resume-content.json');
 
 const oldProjects = [
   {
@@ -574,11 +575,11 @@ function indexHtml() {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Портфолио Артёма Бычкова: frontend-разработка, React-интерфейсы, CRM, личные кабинеты, дашборды и автоматизация бизнес-процессов." />
-    <meta property="og:title" content="Артём Бычков | Frontend-разработчик" />
+    <meta property="og:title" content="Артём Бычков | ${esc(resume.role)}" />
     <meta property="og:description" content="Frontend для рабочих сервисов, кабинетов, дашбордов, форм и автоматизации рутинных процессов." />
     <meta property="og:type" content="website" />
     <meta name="theme-color" content="#f4f8fb" />
-    <title>Артём Бычков | Frontend-разработчик</title>
+    <title>Артём Бычков | ${esc(resume.role)}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -855,7 +856,7 @@ function indexHtml() {
       #travelmind { margin-bottom: 16px; scroll-margin-top: 100px; }
       #travelmind summary { cursor: pointer; color: var(--accent); font-weight: 900; }
       #travelmind pre { overflow-x: auto; margin: 12px 0 0; padding: 14px; border-radius: 12px; background: #eef4f8; }
-      #first-seller { scroll-margin-top: 100px; }
+      #first-seller { margin-top: 18px; scroll-margin-top: 100px; }
       #first-seller p + p { margin-top: 12px; }
       .process {
         display: grid;
@@ -881,9 +882,10 @@ function indexHtml() {
         border-radius: 22px;
       }
       .timeline-item + .timeline-item { border-top: 1px solid var(--line); }
-      .timeline-item time { color: var(--muted); font-weight: 900; }
+      .role-period { color: var(--muted); font-weight: 900; }
       .timeline-item h3 { margin: 0 0 8px; font-size: 23px; letter-spacing: -.04em; }
       .timeline-item p { margin: 0; color: var(--muted); line-height: 1.65; }
+      .timeline-item p + p { margin-top: 8px; }
       .skills {
         display: flex;
         flex-wrap: wrap;
@@ -956,16 +958,16 @@ function indexHtml() {
         <div class="container hero-grid">
           <div>
             <div class="availability">Ищу удалённую работу</div>
-            <h1>Frontend-разработчик и специалист по интеграциям</h1>
-            <p class="hero-copy">Разрабатываю интерфейсы на React, подключаю API и автоматизирую отчётность. Занимался веб-интеграциями и CRM в Skyeng, дорабатывал клиентскую часть веб-приложения в МТС. В <a href="#first-seller">«Первом Селлере»</a> сократил подготовку ежедневного отчёта с 60–90 до 10 минут.</p>
+            <h1>${esc(resume.role)}</h1>
+            <p class="hero-copy">${esc(resume.summary)} В МТС Exolve развивал журнал звонков на React и TypeScript. В KARTON PAY работал над оформлением карт и пополнением в Telegram Mini App. В Skyeng дорабатывал CRM для записи на занятия.</p>
             <div class="hero-actions">
               <a class="button primary" href="#contact">Пригласить на собеседование</a>
               <a class="button secondary" href="resume/artem-bychkov-resume.pdf" target="_blank" rel="noopener">Резюме PDF ↗</a>
             </div>
             <div class="metrics">
               <a class="metric" href="#travelmind"><strong>React и TypeScript</strong><span>TravelMind · планировщик маршрутов</span></a>
-              <a class="metric" href="#first-seller"><strong>Отчёт за 10 минут</strong><span>Первый Селлер · API и таблицы</span></a>
-              <a class="metric" href="projects/karton-pay/"><strong>Конверсия 10% → 13%</strong><span>Karton Pay · посадочные и Meta Ads</span></a>
+              <a class="metric" href="projects/real-estate-lead-room/#lead-intake"><strong>REST API и CRM</strong><span>Приём заявок · OpenAPI</span></a>
+              <a class="metric" href="#experience"><strong>Опыт работы</strong><span>KARTON PAY · МТС Exolve · Skyeng</span></a>
             </div>
           </div>
           <aside class="portrait-wrap" aria-label="Фото Артёма Бычкова">
@@ -1036,6 +1038,11 @@ const [stage, setStage] = useState&lt;"setup" | "result"&gt;("setup");</code></p
           <div class="project-shelf">
             ${rest.map((project) => projectCard(project)).join("\n")}
           </div>
+          <article class="profile-card" id="first-seller">
+            <h3>«Первый Селлер» — автоматизация отчётов о продажах</h3>
+            <p>Ежедневный отчёт занимал 60–90 минут. Настроил выгрузку данных о продажах через API в Google Таблицы и Excel. После автоматизации на подготовку отчёта уходило <strong>10 минут</strong>. При 22 рабочих днях это экономило примерно 18–29 часов в месяц.</p>
+            <p>Разработал Telegram-бота, который уведомлял продавцов о новых заказах и изменениях в карточках товаров. Настроил вебхуки с внутренними системами маркетплейса и собирал открытые данные о ценах и ассортименте конкурентов.</p>
+          </article>
         </div>
       </section>
 
@@ -1047,39 +1054,18 @@ const [stage, setStage] = useState&lt;"setup" | "result"&gt;("setup");</code></p
             <p>Беру задачу, уточняю сценарий пользователя, собираю понятную структуру, делаю адаптив, проверяю состояния и оставляю код так, чтобы его можно было продолжать.</p>
             <p>На одном веб-проекте оптимизировал загрузку страницы. LCP сократился с 4,5 до 2,8 секунды.</p>
             <div class="skills">
-              <span>React</span><span>JavaScript</span><span>HTML/CSS</span><span>REST API</span><span>Вебхуки</span><span>SQL</span><span>Git</span><span>Jest</span><span>Core Web Vitals</span><span>Figma</span><span>WordPress</span><span>Веб-аналитика</span>
+              <span>React</span><span>TypeScript</span><span>JavaScript</span><span>HTML/CSS</span><span>REST API</span><span>Вебхуки</span><span>SQL</span><span>Git</span><span>Jest</span><span>Core Web Vitals</span><span>Figma</span><span>WordPress</span><span>Веб-аналитика</span>
             </div>
           </aside>
           <div class="timeline">
-            ${expansion.timeline}
-            <article class="timeline-item">
-              <time>Мобильные ТелеСистемы (МТС)<br><small>Февраль 2025 — июнь 2026</small></time>
-              <div><h3>Веб-разработка и поддержка сайта</h3><p>Разрабатывал и дорабатывал клиентскую часть веб-приложения в существующем проекте. Поддерживал работу сайта, разбирал выявленные ошибки интерфейса и вносил исправления в рамках задач сопровождения.</p></div>
-            </article>
-            <article class="timeline-item" id="first-seller">
-              <time>Маркетплейс «Первый Селлер»<br><small>Сентябрь 2025 — март 2026</small></time>
+            ${resume.jobs.map((job) => `<article class="timeline-item">
+              <div class="role-period">${esc(job.company)}<br><small>${[job.duration, job.dates].filter(Boolean).map(esc).join(" · ")}</small></div>
               <div>
-                <h3>Автоматизация отчётов о продажах</h3>
-                <p>Ежедневный отчёт занимал 60–90 минут. Настроил выгрузку данных о продажах через API в Google Таблицы и Excel. После автоматизации на подготовку отчёта уходило <strong>10 минут</strong>. При 22 рабочих днях это экономило примерно 18–29 часов в месяц.</p>
-                <p>Разработал Telegram-бота, который уведомлял продавцов о новых заказах и изменениях в карточках товаров. Настроил вебхуки с внутренними системами маркетплейса и собирал открытые данные о ценах и ассортименте конкурентов.</p>
+                <h3>${esc(job.role)}</h3>
+                <p>${esc(job.context)}</p>
+                <p>${esc(job.bullets[0])}</p>
               </div>
-            </article>
-            <article class="timeline-item">
-              <time>Digital Agency St<br><small>Январь — сентябрь 2025</small></time>
-              <div><h3>Frontend для коммерческих проектов</h3><p>Разрабатывал калькуляторы стоимости, слайдеры и формы обратной связи для клиентских сайтов. Подключал Яндекс Метрику и Google Analytics на фронтенде. Дорабатывал интернет-магазины и корпоративные сайты, оптимизировал загрузку страниц и LCP. Уточнял требования вместе с дизайнерами и менеджерами проектов.</p></div>
-            </article>
-            <article class="timeline-item">
-              <time>Skyeng<br><small>9 месяцев до февраля 2025</small></time>
-              <div><h3>Веб-интегратор и разработчик CRM-моделей</h3></div>
-            </article>
-            <article class="timeline-item">
-              <time>Prostudio<br><small>Сентябрь — декабрь 2024 · стажировка</small></time>
-              <div><h3>React, API и рефакторинг</h3><p>Разрабатывал промо-страницы и лендинги на React. Подключал получение товаров и отправку форм через REST API. Переносил компоненты с jQuery на React, писал модульные тесты на Jest и адаптировал UI-киты агентства под задачи клиентов.</p></div>
-            </article>
-            <article class="timeline-item">
-              <time>D-project<br><small>Январь — август 2024</small></time>
-              <div><h3>Адаптивная вёрстка</h3><p>Верстал страницы по макетам Figma и адаптировал их для мобильных экранов. Дорабатывал WordPress-шаблоны, оптимизировал изображения с помощью WebP и отложенной загрузки. Исправлял ошибки вёрстки и поведения интерфейса на небольших экранах.</p></div>
-            </article>
+            </article>`).join("\n            ")}
           </div>
         </div>
       </section>
