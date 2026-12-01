@@ -95,38 +95,56 @@ for text in ['Специализации: ' + content['specializations'], 'Ти�
     html.append('<p>' + escape(text) + '</p>')
     plain.append(text)
 
+section('О себе')
+summary = escape(content['summary'])
+story.append(Paragraph(summary, body))
+html.append('<p>' + summary + '</p>')
+plain.append(content['summary'])
+
 section('Опыт работы')
 html.append('<section class="experience">')
-durations = {'karton': '5 месяцев', 'mts': '1 год 5 месяцев', 'seller': '7 месяцев', 'agency': '9 месяцев', 'prostudio': '4 месяца', 'dproject': '8 месяцев'}
+durations = {'mts': '1 год 5 месяцев', 'seller': '7 месяцев', 'agency': '9 месяцев', 'skyeng': '9 месяцев', 'prostudio': '4 месяца', 'dproject': '8 месяцев'}
 for item in content['jobs']:
-    start, end = item['dates'].split(' - ', 1)
-    if not re.search(r'\d{4}', start):
-        start += ' ' + re.search(r'\d{4}', end).group()
-    date_text = escape(start) + ' -<br/>' + escape(end) + '<br/>' + durations[item['id']]
+    start, separator, end = item['dates'].partition(' - ')
+    date_text = escape(start)
+    if separator:
+        if not re.search(r'\d{4}', start):
+            date_text += ' ' + re.search(r'\d{4}', end).group()
+        date_text += '<br/>по ' + escape(end)
+    duration = durations.get(item['id'])
+    if duration:
+        date_text += '<br/>' + duration
     right = [Paragraph(escape(item['company']), company), Paragraph(escape(item['role']), role)]
     right.extend(Paragraph('• ' + escape(bullet), body) for bullet in item['bullets'])
     if item.get('context'):
         right.append(Paragraph(escape(item['context']), small))
     row(date_text, right, css_class='job record')
-    html.extend(['<h3>' + escape(item['company']) + '</h3>', '<p class="job-role">' + escape(item['role']) + '</p>', '<ul>'])
-    html.extend('<li>' + escape(bullet) + '</li>' for bullet in item['bullets'])
-    html.append('</ul>')
+    html.extend(['<h3>' + escape(item['company']) + '</h3>', '<p class="job-role">' + escape(item['role']) + '</p>'])
+    if item['bullets']:
+        html.append('<ul>')
+        html.extend('<li>' + escape(bullet) + '</li>' for bullet in item['bullets'])
+        html.append('</ul>')
     if item.get('context'):
         html.append('<p class="muted">' + escape(item['context']) + '</p>')
     finish_row()
     plain.extend(['', item['dates'], item['company'], item['role']])
+    if duration:
+        plain.append(duration)
     plain.extend('• ' + bullet for bullet in item['bullets'])
     if item.get('context'):
         plain.append(item['context'])
 html.append('</section>')
 
 if content.get('projects'):
-    section('Проекты и портфолио')
+    section('Самостоятельные проекты')
     for item in content['projects']:
-        row('', [Paragraph(escape(item['title']), company), Paragraph(escape(item['text']), body)])
-        html.extend(['<h3>' + escape(item['title']) + '</h3>', '<p>' + escape(item['text']) + '</p>'])
+        title = link(item['title'], item['url']) if item.get('url') else escape(item['title'])
+        row('', [Paragraph(title, company), Paragraph(escape(item['text']), body)])
+        html.extend(['<h3>' + html_text(title) + '</h3>', '<p>' + escape(item['text']) + '</p>'])
         finish_row()
         plain.extend([item['title'], item['text']])
+        if item.get('url'):
+            plain.append(item['url'])
 
 section('Образование')
 education_parts = content['education'].split(' · ', 1)
@@ -160,12 +178,6 @@ for item in content['skills']:
     html.append('<p><b>' + escape(item['label']) + ':</b> ' + escape(item['text']) + '</p>')
     plain.append(item['label'] + ': ' + item['text'])
 finish_row()
-
-section('Дополнительная информация')
-row('Обо мне', [Paragraph(escape(content['summary']), body)])
-html.append('<p>' + escape(content['summary']) + '</p>')
-finish_row()
-plain.extend(['Обо мне', content['summary']])
 
 doc = SimpleDocTemplate(str(OUT / 'artem-bychkov-resume.pdf'), pagesize=(W, H), leftMargin=MARGIN, rightMargin=MARGIN, topMargin=35, bottomMargin=43, title=content['name'] + ' | ' + content['role'], author=content['name'])
 doc.build(story, onFirstPage=footer, onLaterPages=footer)

@@ -139,11 +139,6 @@
         font-size: clamp(17px, 2vw, 21px);
         line-height: 1.7;
       }
-      .hero-copy a {
-        color: var(--accent);
-        text-decoration: underline;
-        text-underline-offset: .15em;
-      }
       .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
       .button {
         display: inline-flex;
@@ -171,28 +166,31 @@
       .portrait-wrap img {
         aspect-ratio: 4 / 5;
         width: 100%;
+        height: auto;
         object-fit: cover;
         border-radius: 26px;
       }
       .metrics {
         display: grid;
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 1px;
         border: 1px solid var(--line);
         border-radius: 24px;
         overflow: hidden;
         background: var(--line);
-        margin-top: 54px;
+        margin-top: 34px;
       }
       .metric {
         background: rgba(255,255,255,.86);
-        padding: 22px;
+        padding: 16px;
       }
+      .metric:hover { background: white; }
+      .metric:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
       .metric strong {
         display: block;
         font-family: "Onest", system-ui, sans-serif;
-        font-size: 34px;
-        letter-spacing: -.06em;
+        font-size: clamp(17px, 2vw, 23px);
+        letter-spacing: -.035em;
       }
       .metric span { color: var(--muted); font-size: 13px; font-weight: 800; }
       section { padding: 92px 0; }
@@ -287,6 +285,8 @@
       #travelmind { margin-bottom: 16px; scroll-margin-top: 100px; }
       #travelmind summary { cursor: pointer; color: var(--accent); font-weight: 900; }
       #travelmind pre { overflow-x: auto; margin: 12px 0 0; padding: 14px; border-radius: 12px; background: #eef4f8; }
+      #first-seller { scroll-margin-top: 100px; }
+      #first-seller p + p { margin-top: 12px; }
       .process {
         display: grid;
         grid-template-columns: 320px 1fr;
@@ -314,8 +314,6 @@
       .timeline-item time { color: var(--muted); font-weight: 900; }
       .timeline-item h3 { margin: 0 0 8px; font-size: 23px; letter-spacing: -.04em; }
       .timeline-item p { margin: 0; color: var(--muted); line-height: 1.65; }
-      #first-seller { scroll-margin-top: 100px; }
-      #first-seller p + p { margin-top: 12px; }
       .skills {
         display: flex;
         flex-wrap: wrap;
@@ -354,7 +352,7 @@
       }
       @media (max-width: 980px) {
         .hero-grid, .section-head, .process, .contact-card { grid-template-columns: 1fr; }
-        .services, .metrics { grid-template-columns: repeat(2, 1fr); }
+        .services { grid-template-columns: repeat(2, 1fr); }
         .case-grid, .project-shelf { grid-template-columns: 1fr; }
         .profile-card { position: static; }
         .timeline-item { grid-template-columns: 1fr; gap: 10px; }
@@ -387,23 +385,21 @@
       <header class="hero">
         <div class="container hero-grid">
           <div>
-            <div class="availability">Открыт к frontend-задачам и проектной работе</div>
-            <h1>Frontend для рабочих сервисов, кабинетов и автоматизации.</h1>
-            <p class="hero-copy">Я frontend-разработчик с коммерческим опытом. В <a href="#first-seller">«Первом Селлере»</a> настроил выгрузку продаж через API и сократил подготовку ежедневного отчёта с 60–90 до 10 минут. В Karton Pay отвечаю за маркетинг и оптимизацию: связываю продукт, аналитику и путь пользователя.</p>
+            <div class="availability">Ищу удалённую работу</div>
+            <h1>Frontend-разработчик и специалист по интеграциям</h1>
+            <p class="hero-copy">Разрабатываю интерфейсы на React, подключаю API и автоматизирую отчётность. Занимался веб-интеграциями и CRM в Skyeng, дорабатывал клиентскую часть веб-приложения в МТС. В <a href="#first-seller">«Первом Селлере»</a> сократил подготовку ежедневного отчёта с 60–90 до 10 минут.</p>
             <div class="hero-actions">
-              <a class="button primary" href="#work">Смотреть кейсы</a>
-              <a class="button secondary" href="mailto:bychkov.artem.24@gmail.com">Написать на email</a>
-              <a class="button secondary" href="resume/artem-bychkov-resume.pdf" target="_blank">Резюме PDF ↗</a>
+              <a class="button primary" href="#contact">Пригласить на собеседование</a>
+              <a class="button secondary" href="resume/artem-bychkov-resume.pdf" target="_blank" rel="noopener">Резюме PDF ↗</a>
             </div>
             <div class="metrics">
-              <div class="metric"><strong>2024</strong><span>в разработке с 2024 года</span></div>
-              <div class="metric"><strong>19</strong><span>проектов с открытым кодом</span></div>
-              <div class="metric"><strong>Дизайн</strong><span>интерфейсы, графика и 3D</span></div>
-              <div class="metric"><strong>Рост</strong><span>маркетинг и оптимизация</span></div>
+              <a class="metric" href="#travelmind"><strong>React и TypeScript</strong><span>TravelMind · планировщик маршрутов</span></a>
+              <a class="metric" href="#first-seller"><strong>Отчёт за 10 минут</strong><span>Первый Селлер · API и таблицы</span></a>
+              <a class="metric" href="projects/karton-pay/"><strong>Конверсия 10% → 13%</strong><span>Karton Pay · посадочные и Meta Ads</span></a>
             </div>
           </div>
           <aside class="portrait-wrap" aria-label="Фото Артёма Бычкова">
-            <img src="IMG_6567.JPG" alt="Артём Бычков" />
+            <img src="assets/portrait.webp" alt="Артём Бычков" width="1200" height="900" fetchpriority="high" />
           </aside>
         </div>
       </header>
@@ -580,6 +576,7 @@
           <article id="travelmind" class="case-card" aria-labelledby="travelmind-title">
             <div class="case-body">
               <h3 id="travelmind-title">TravelMind — планировщик дня в Казани</h3>
+              <div class="case-meta"><span>Самостоятельный проект</span></div>
               <p>Собрал планировщик на Next.js App Router, React и TypeScript. Пользователь выбирает время и интересы, меняет порядок остановок и сохраняет маршрут в браузере.</p>
               <p>Клиент запрашивает геометрию маршрута через API и отменяет запрос при изменении остановок. Когда геометрия недоступна, планировщик рассчитывает примерное время переходов.</p>
               <details>
@@ -597,6 +594,10 @@ const [preferences, setPreferences] = useState&lt;Preferences&gt;(defaults);
 const [routeIds, setRouteIds] = useState&lt;string[]&gt;([]);
 const [stage, setStage] = useState&lt;"setup" | "result"&gt;("setup");</code></pre>
               </details>
+              <div class="case-actions">
+                <a href="https://cherreshenka1.github.io/react-promo-landing/">Открыть React-демо «Полка» ↗</a>
+                <a href="projects/real-estate-lead-room/#lead-intake">Открыть CRM-демо с OpenAPI ↗</a>
+              </div>
             </div>
           </article>
           <div class="project-shelf">
@@ -851,7 +852,7 @@ const [stage, setStage] = useState&lt;"setup" | "result"&gt;("setup");</code></p
         </div>
       </section>
 
-      <section id="beyond-code"><div class="container"><div class="section-head"><h2>Дизайн, маркетинг и 3D</h2><p>Помогаю продукту быть понятным, узнаваемым и полезным. Здесь — моя работа в Karton Pay и самостоятельные визуальные проекты.</p></div><div class="case-grid"><article class="case-card"><a class="case-media" href="projects/karton-pay/"><img src="previews/karton-pay.png" loading="lazy" alt="Karton Pay — воронка до первой оплаты"></a><div class="case-body"><div class="case-meta"><span>Коммерческий опыт · с июля 2026</span></div><h3><a href="projects/karton-pay/">Karton Pay — воронка до первой оплаты</a></h3><p>Работал над структурой и текстами посадочных, лично запустил кампанию в Meta Ads и проработал путь до первой оплаты. В проекте конверсия в первую оплату выросла с 10% до 13%.</p><div class="case-actions"><a href="projects/karton-pay/">Смотреть работу ↗</a></div></div></article><article class="case-card"><a class="case-media" href="projects/graphic-design/"><img src="assets/design/01-tikho.png" loading="lazy" alt="Графика / от знака до системы"></a><div class="case-body"><div class="case-meta"><span>6 самостоятельных концепций</span></div><h3><a href="projects/graphic-design/">Графика / от знака до системы</a></h3><p>Айдентика, карточки товаров, афиши, презентация, редакционная вёрстка и UI. У каждой задачи — своя композиция и характер.</p><div class="case-actions"><a href="projects/graphic-design/">Смотреть работу ↗</a></div></div></article><article class="case-card"><a class="case-media" href="projects/field-audio/"><img src="assets/studies/field-audio.png" loading="lazy" alt="FIELD / 02"></a><div class="case-body"><div class="case-meta"><span>Blender · предметная визуализация</span></div><h3><a href="projects/field-audio/">FIELD / 02</a></h3><p>Концепт настольного аудиоинтерфейса: алюминиевый корпус, рифлёные регуляторы, разъёмы и студийный свет.</p><div class="case-actions"><a href="projects/field-audio/">Смотреть работу ↗</a></div></div></article><article class="case-card"><a class="case-media" href="projects/quiet-workspace/"><img src="assets/studies/quiet-workspace.png" loading="lazy" alt="Quiet Workspace"></a><div class="case-body"><div class="case-meta"><span>Blender · интерьерный этюд</span></div><h3><a href="projects/quiet-workspace/">Quiet Workspace</a></h3><p>Рабочее пространство с дубом, льняной обивкой и мягким дневным светом. Геометрия, материалы и сцена доступны в исходнике.</p><div class="case-actions"><a href="projects/quiet-workspace/">Смотреть работу ↗</a></div></div></article></div></div></section>
+      <section id="beyond-code"><div class="container"><div class="section-head"><h2>Дизайн, маркетинг и 3D</h2><p>Помогаю продукту быть понятным, узнаваемым и полезным. Здесь — моя работа в Karton Pay и самостоятельные визуальные проекты.</p></div><div class="case-grid"><article class="case-card"><a class="case-media" href="projects/karton-pay/"><img src="previews/karton-pay.png" loading="lazy" alt="Karton Pay — воронка до первой оплаты"></a><div class="case-body"><div class="case-meta"><span>Коммерческий опыт · июль — декабрь 2026</span></div><h3><a href="projects/karton-pay/">Karton Pay — воронка до первой оплаты</a></h3><p>Работал над структурой и текстами посадочных, лично запустил кампанию в Meta Ads и проработал путь до первой оплаты. В проекте конверсия в первую оплату выросла с 10% до 13%.</p><div class="case-actions"><a href="projects/karton-pay/">Смотреть работу ↗</a></div></div></article><article class="case-card"><a class="case-media" href="projects/graphic-design/"><img src="assets/design/01-tikho.png" loading="lazy" alt="Графика / от знака до системы"></a><div class="case-body"><div class="case-meta"><span>6 самостоятельных концепций</span></div><h3><a href="projects/graphic-design/">Графика / от знака до системы</a></h3><p>Айдентика, карточки товаров, афиши, презентация, редакционная вёрстка и UI. У каждой задачи — своя композиция и характер.</p><div class="case-actions"><a href="projects/graphic-design/">Смотреть работу ↗</a></div></div></article><article class="case-card"><a class="case-media" href="projects/field-audio/"><img src="assets/studies/field-audio.png" loading="lazy" alt="FIELD / 02"></a><div class="case-body"><div class="case-meta"><span>Blender · предметная визуализация</span></div><h3><a href="projects/field-audio/">FIELD / 02</a></h3><p>Концепт настольного аудиоинтерфейса: алюминиевый корпус, рифлёные регуляторы, разъёмы и студийный свет.</p><div class="case-actions"><a href="projects/field-audio/">Смотреть работу ↗</a></div></div></article><article class="case-card"><a class="case-media" href="projects/quiet-workspace/"><img src="assets/studies/quiet-workspace.png" loading="lazy" alt="Quiet Workspace"></a><div class="case-body"><div class="case-meta"><span>Blender · интерьерный этюд</span></div><h3><a href="projects/quiet-workspace/">Quiet Workspace</a></h3><p>Рабочее пространство с дубом, льняной обивкой и мягким дневным светом. Геометрия, материалы и сцена доступны в исходнике.</p><div class="case-actions"><a href="projects/quiet-workspace/">Смотреть работу ↗</a></div></div></article></div></div></section>
       <section id="experience">
         <div class="container process">
           <aside class="profile-card">
@@ -859,11 +860,11 @@ const [stage, setStage] = useState&lt;"setup" | "result"&gt;("setup");</code></p
             <p>Беру задачу, уточняю сценарий пользователя, собираю понятную структуру, делаю адаптив, проверяю состояния и оставляю код так, чтобы его можно было продолжать.</p>
             <p>На одном веб-проекте оптимизировал загрузку страницы. LCP сократился с 4,5 до 2,8 секунды.</p>
             <div class="skills">
-              <span>React</span><span>JavaScript</span><span>HTML/CSS</span><span>REST API</span><span>SQL</span><span>Python</span><span>Figma</span><span>Photoshop</span><span>Blender</span><span>Git</span><span>Jest</span><span>Core Web Vitals</span><span>Webhooks</span><span>WordPress</span><span>SEO</span><span>Веб-аналитика</span><span>Контент и реклама</span>
+              <span>React</span><span>JavaScript</span><span>HTML/CSS</span><span>REST API</span><span>Вебхуки</span><span>SQL</span><span>Git</span><span>Jest</span><span>Core Web Vitals</span><span>Figma</span><span>WordPress</span><span>Веб-аналитика</span>
             </div>
           </aside>
           <div class="timeline">
-            <article class="timeline-item"><time>Karton Pay<br><small>Июль 2026 — настоящее время</small></time><div><h3>Маркетинг и оптимизация продукта</h3><p>Работал над структурой и текстами посадочных, лично запустил кампанию в Meta Ads и связал гипотезы с этапами воронки от рекламы до первой оплаты. Подготовил исследование рынка, позиционирование, контентную стратегию и план рекламных тестов.</p><p>В проекте конверсия в первую оплату выросла с 10% до 13%. При прежнем бюджете и входящем объёме число первых оплат выросло на 30%, а стоимость привлечения снизилась примерно на 23%.</p><p><a href="projects/karton-pay/">Моя роль, материалы и источники →</a></p></div></article>
+            <article class="timeline-item"><time>Karton Pay<br><small>Июль — декабрь 2026</small></time><div><h3>Маркетинг и оптимизация продукта</h3><p>Работал над структурой и текстами посадочных, лично запустил кампанию в Meta Ads и связал гипотезы с этапами воронки от рекламы до первой оплаты. Подготовил исследование рынка, позиционирование, контентную стратегию и план рекламных тестов.</p><p>В проекте конверсия в первую оплату выросла с 10% до 13%. При прежнем бюджете и входящем объёме число первых оплат выросло на 30%, а стоимость привлечения снизилась примерно на 23%.</p><p><a href="projects/karton-pay/">Моя роль, материалы и источники →</a></p></div></article>
             <article class="timeline-item">
               <time>Мобильные ТелеСистемы (МТС)<br><small>Февраль 2025 — июнь 2026</small></time>
               <div><h3>Веб-разработка и поддержка сайта</h3><p>Разрабатывал и дорабатывал клиентскую часть веб-приложения в существующем проекте. Поддерживал работу сайта, разбирал выявленные ошибки интерфейса и вносил исправления в рамках задач сопровождения.</p></div>
@@ -881,6 +882,10 @@ const [stage, setStage] = useState&lt;"setup" | "result"&gt;("setup");</code></p
               <div><h3>Frontend для коммерческих проектов</h3><p>Разрабатывал калькуляторы стоимости, слайдеры и формы обратной связи для клиентских сайтов. Подключал Яндекс Метрику и Google Analytics на фронтенде. Дорабатывал интернет-магазины и корпоративные сайты, оптимизировал загрузку страниц и LCP. Уточнял требования вместе с дизайнерами и менеджерами проектов.</p></div>
             </article>
             <article class="timeline-item">
+              <time>Skyeng<br><small>9 месяцев до февраля 2025</small></time>
+              <div><h3>Веб-интегратор и разработчик CRM-моделей</h3></div>
+            </article>
+            <article class="timeline-item">
               <time>Prostudio<br><small>Сентябрь — декабрь 2024 · стажировка</small></time>
               <div><h3>React, API и рефакторинг</h3><p>Разрабатывал промо-страницы и лендинги на React. Подключал получение товаров и отправку форм через REST API. Переносил компоненты с jQuery на React, писал модульные тесты на Jest и адаптировал UI-киты агентства под задачи клиентов.</p></div>
             </article>
@@ -896,8 +901,8 @@ const [stage, setStage] = useState&lt;"setup" | "result"&gt;("setup");</code></p
         <div class="container">
           <div class="contact-card">
             <div>
-              <h2>Давайте обсудим задачу</h2>
-              <p>Если вам нужен frontend-разработчик, который умеет делать интерфейсы для реальных процессов, напишите мне в Telegram или на почту. Я быстро пойму контекст и предложу следующий шаг.</p>
+              <h2>Пригласить на собеседование</h2>
+              <p>Рассматриваю удалённые роли во frontend-разработке и автоматизации. Напишите мне в Telegram или на почту, чтобы обсудить задачи команды.</p>
             </div>
             <div class="contact-links">
               <a class="button" href="https://t.me/cherreshenkaw" target="_blank" rel="noreferrer">Telegram</a>

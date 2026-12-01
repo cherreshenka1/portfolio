@@ -736,28 +736,31 @@ function indexHtml() {
       .portrait-wrap img {
         aspect-ratio: 4 / 5;
         width: 100%;
+        height: auto;
         object-fit: cover;
         border-radius: 26px;
       }
       .metrics {
         display: grid;
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 1px;
         border: 1px solid var(--line);
         border-radius: 24px;
         overflow: hidden;
         background: var(--line);
-        margin-top: 54px;
+        margin-top: 34px;
       }
       .metric {
         background: rgba(255,255,255,.86);
-        padding: 22px;
+        padding: 16px;
       }
+      .metric:hover { background: white; }
+      .metric:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
       .metric strong {
         display: block;
         font-family: "Onest", system-ui, sans-serif;
-        font-size: 34px;
-        letter-spacing: -.06em;
+        font-size: clamp(17px, 2vw, 23px);
+        letter-spacing: -.035em;
       }
       .metric span { color: var(--muted); font-size: 13px; font-weight: 800; }
       section { padding: 92px 0; }
@@ -852,6 +855,8 @@ function indexHtml() {
       #travelmind { margin-bottom: 16px; scroll-margin-top: 100px; }
       #travelmind summary { cursor: pointer; color: var(--accent); font-weight: 900; }
       #travelmind pre { overflow-x: auto; margin: 12px 0 0; padding: 14px; border-radius: 12px; background: #eef4f8; }
+      #first-seller { scroll-margin-top: 100px; }
+      #first-seller p + p { margin-top: 12px; }
       .process {
         display: grid;
         grid-template-columns: 320px 1fr;
@@ -917,7 +922,7 @@ function indexHtml() {
       }
       @media (max-width: 980px) {
         .hero-grid, .section-head, .process, .contact-card { grid-template-columns: 1fr; }
-        .services, .metrics { grid-template-columns: repeat(2, 1fr); }
+        .services { grid-template-columns: repeat(2, 1fr); }
         .case-grid, .project-shelf { grid-template-columns: 1fr; }
         .profile-card { position: static; }
         .timeline-item { grid-template-columns: 1fr; gap: 10px; }
@@ -950,23 +955,21 @@ function indexHtml() {
       <header class="hero">
         <div class="container hero-grid">
           <div>
-            <div class="availability">Открыт к frontend-задачам и проектной работе</div>
-            <h1>Frontend для рабочих сервисов, кабинетов и автоматизации.</h1>
-            <p class="hero-copy">Я frontend-разработчик с коммерческим опытом. В «Первом Селлере» настроил выгрузку продаж через API и сократил подготовку ежедневного отчёта с 60–90 до 10 минут. В Karton Pay отвечаю за маркетинг и оптимизацию: связываю продукт, аналитику и путь пользователя.</p>
+            <div class="availability">Ищу удалённую работу</div>
+            <h1>Frontend-разработчик и специалист по интеграциям</h1>
+            <p class="hero-copy">Разрабатываю интерфейсы на React, подключаю API и автоматизирую отчётность. Занимался веб-интеграциями и CRM в Skyeng, дорабатывал клиентскую часть веб-приложения в МТС. В <a href="#first-seller">«Первом Селлере»</a> сократил подготовку ежедневного отчёта с 60–90 до 10 минут.</p>
             <div class="hero-actions">
-              <a class="button primary" href="#work">Смотреть кейсы</a>
-              <a class="button secondary" href="mailto:${contact.email}">Написать на email</a>
-              <a class="button secondary" href="resume/artem-bychkov-resume.pdf" target="_blank">Резюме PDF ↗</a>
+              <a class="button primary" href="#contact">Пригласить на собеседование</a>
+              <a class="button secondary" href="resume/artem-bychkov-resume.pdf" target="_blank" rel="noopener">Резюме PDF ↗</a>
             </div>
             <div class="metrics">
-              <div class="metric"><strong>2024</strong><span>в разработке с 2024 года</span></div>
-              <div class="metric"><strong>19</strong><span>проектов с открытым кодом</span></div>
-              <div class="metric"><strong>Дизайн</strong><span>интерфейсы, графика и 3D</span></div>
-              <div class="metric"><strong>Рост</strong><span>маркетинг и оптимизация</span></div>
+              <a class="metric" href="#travelmind"><strong>React и TypeScript</strong><span>TravelMind · планировщик маршрутов</span></a>
+              <a class="metric" href="#first-seller"><strong>Отчёт за 10 минут</strong><span>Первый Селлер · API и таблицы</span></a>
+              <a class="metric" href="projects/karton-pay/"><strong>Конверсия 10% → 13%</strong><span>Karton Pay · посадочные и Meta Ads</span></a>
             </div>
           </div>
           <aside class="portrait-wrap" aria-label="Фото Артёма Бычкова">
-            <img src="IMG_6567.JPG" alt="Артём Бычков" />
+            <img src="assets/portrait.webp" alt="Артём Бычков" width="1200" height="900" fetchpriority="high" />
           </aside>
         </div>
       </header>
@@ -1006,6 +1009,7 @@ function indexHtml() {
           <article id="travelmind" class="case-card" aria-labelledby="travelmind-title">
             <div class="case-body">
               <h3 id="travelmind-title">TravelMind — планировщик дня в Казани</h3>
+              <div class="case-meta"><span>Самостоятельный проект</span></div>
               <p>Собрал планировщик на Next.js App Router, React и TypeScript. Пользователь выбирает время и интересы, меняет порядок остановок и сохраняет маршрут в браузере.</p>
               <p>Клиент запрашивает геометрию маршрута через API и отменяет запрос при изменении остановок. Когда геометрия недоступна, планировщик рассчитывает примерное время переходов.</p>
               <details>
@@ -1023,6 +1027,10 @@ const [preferences, setPreferences] = useState&lt;Preferences&gt;(defaults);
 const [routeIds, setRouteIds] = useState&lt;string[]&gt;([]);
 const [stage, setStage] = useState&lt;"setup" | "result"&gt;("setup");</code></pre>
               </details>
+              <div class="case-actions">
+                <a href="https://cherreshenka1.github.io/react-promo-landing/">Открыть React-демо «Полка» ↗</a>
+                <a href="projects/real-estate-lead-room/#lead-intake">Открыть CRM-демо с OpenAPI ↗</a>
+              </div>
             </div>
           </article>
           <div class="project-shelf">
@@ -1039,7 +1047,7 @@ const [stage, setStage] = useState&lt;"setup" | "result"&gt;("setup");</code></p
             <p>Беру задачу, уточняю сценарий пользователя, собираю понятную структуру, делаю адаптив, проверяю состояния и оставляю код так, чтобы его можно было продолжать.</p>
             <p>На одном веб-проекте оптимизировал загрузку страницы. LCP сократился с 4,5 до 2,8 секунды.</p>
             <div class="skills">
-              <span>React</span><span>JavaScript</span><span>HTML/CSS</span><span>REST API</span><span>SQL</span><span>Python</span><span>Figma</span><span>Photoshop</span><span>Blender</span><span>Git</span><span>Jest</span><span>Core Web Vitals</span><span>Webhooks</span><span>WordPress</span><span>SEO</span><span>Веб-аналитика</span><span>Контент и реклама</span>
+              <span>React</span><span>JavaScript</span><span>HTML/CSS</span><span>REST API</span><span>Вебхуки</span><span>SQL</span><span>Git</span><span>Jest</span><span>Core Web Vitals</span><span>Figma</span><span>WordPress</span><span>Веб-аналитика</span>
             </div>
           </aside>
           <div class="timeline">
@@ -1048,13 +1056,21 @@ const [stage, setStage] = useState&lt;"setup" | "result"&gt;("setup");</code></p
               <time>Мобильные ТелеСистемы (МТС)<br><small>Февраль 2025 — июнь 2026</small></time>
               <div><h3>Веб-разработка и поддержка сайта</h3><p>Разрабатывал и дорабатывал клиентскую часть веб-приложения в существующем проекте. Поддерживал работу сайта, разбирал выявленные ошибки интерфейса и вносил исправления в рамках задач сопровождения.</p></div>
             </article>
-            <article class="timeline-item">
+            <article class="timeline-item" id="first-seller">
               <time>Маркетплейс «Первый Селлер»<br><small>Сентябрь 2025 — март 2026</small></time>
-              <div><h3>Автоматизация и боты</h3><p>Разработал Telegram-бота для уведомлений продавцам о новых заказах и изменениях в карточках товаров. Автоматизировал ежедневные отчёты о продажах в Google Таблицах и Excel. Собирал открытые данные о ценах и ассортименте конкурентов; настроил webhook-интеграции с внутренними системами маркетплейса. Подготовка ежедневного отчёта сократилась с 60–90 до 10 минут — экономия 18–29 часов в месяц.</p></div>
+              <div>
+                <h3>Автоматизация отчётов о продажах</h3>
+                <p>Ежедневный отчёт занимал 60–90 минут. Настроил выгрузку данных о продажах через API в Google Таблицы и Excel. После автоматизации на подготовку отчёта уходило <strong>10 минут</strong>. При 22 рабочих днях это экономило примерно 18–29 часов в месяц.</p>
+                <p>Разработал Telegram-бота, который уведомлял продавцов о новых заказах и изменениях в карточках товаров. Настроил вебхуки с внутренними системами маркетплейса и собирал открытые данные о ценах и ассортименте конкурентов.</p>
+              </div>
             </article>
             <article class="timeline-item">
               <time>Digital Agency St<br><small>Январь — сентябрь 2025</small></time>
               <div><h3>Frontend для коммерческих проектов</h3><p>Разрабатывал калькуляторы стоимости, слайдеры и формы обратной связи для клиентских сайтов. Подключал Яндекс Метрику и Google Analytics на фронтенде. Дорабатывал интернет-магазины и корпоративные сайты, оптимизировал загрузку страниц и LCP. Уточнял требования вместе с дизайнерами и менеджерами проектов.</p></div>
+            </article>
+            <article class="timeline-item">
+              <time>Skyeng<br><small>9 месяцев до февраля 2025</small></time>
+              <div><h3>Веб-интегратор и разработчик CRM-моделей</h3></div>
             </article>
             <article class="timeline-item">
               <time>Prostudio<br><small>Сентябрь — декабрь 2024 · стажировка</small></time>
@@ -1072,8 +1088,8 @@ const [stage, setStage] = useState&lt;"setup" | "result"&gt;("setup");</code></p
         <div class="container">
           <div class="contact-card">
             <div>
-              <h2>Давайте обсудим задачу</h2>
-              <p>Если вам нужен frontend-разработчик, который умеет делать интерфейсы для реальных процессов, напишите мне в Telegram или на почту. Я быстро пойму контекст и предложу следующий шаг.</p>
+              <h2>Пригласить на собеседование</h2>
+              <p>Рассматриваю удалённые роли во frontend-разработке и автоматизации. Напишите мне в Telegram или на почту, чтобы обсудить задачи команды.</p>
             </div>
             <div class="contact-links">
               <a class="button" href="${contact.telegram}" target="_blank" rel="noreferrer">Telegram</a>
@@ -1591,8 +1607,9 @@ function notFoundHtml() {
 }
 
 function run() {
-  expansion.write();
   write(path.join(root, "index.html"), indexHtml());
+  if (process.argv.includes("--index-only")) return;
+  expansion.write();
   write(path.join(root, "404.html"), notFoundHtml());
   for (const project of allProjects) {
     // Preview PNGs are actual browser captures, never generated illustrations.
