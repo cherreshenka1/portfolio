@@ -2,7 +2,7 @@ const fs=require('fs'),path=require('path');
 const root=path.resolve(__dirname,'..');
 const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const projects=[
- {slug:'karton-pay',title:'Karton Pay — воронка до первой оплаты',tag:'Коммерческий опыт · июль — декабрь 2026',image:'previews/karton-pay.png',text:'Работал над структурой и текстами посадочных, лично запустил кампанию в Meta Ads и проработал путь до первой оплаты. В проекте конверсия в первую оплату выросла с 10% до 13%.'},
+ {slug:'karton-pay',title:'Karton Pay — воронка до первой оплаты',tag:'Коммерческий опыт · 4 месяца · Завершено в декабре 2026',image:'previews/karton-pay.png',text:'Работал над структурой и текстами посадочных, лично запустил кампанию в Meta Ads и проработал путь до первой оплаты. В проекте конверсия в первую оплату выросла с 10% до 13%.'},
  {slug:'graphic-design',title:'Графика / от знака до системы',tag:'6 самостоятельных концепций',image:'assets/design/01-tikho.png',text:'Айдентика, карточки товаров, афиши, презентация, редакционная вёрстка и UI. У каждой задачи — своя композиция и характер.'},
  {slug:'field-audio',title:'FIELD / 02',tag:'Blender · предметная визуализация',image:'assets/studies/field-audio.png',text:'Концепт настольного аудиоинтерфейса: алюминиевый корпус, рифлёные регуляторы, разъёмы и студийный свет.'},
  {slug:'quiet-workspace',title:'Quiet Workspace',tag:'Blender · интерьерный этюд',image:'assets/studies/quiet-workspace.png',text:'Рабочее пространство с дубом, льняной обивкой и мягким дневным светом. Геометрия, материалы и сцена доступны в исходнике.'}
